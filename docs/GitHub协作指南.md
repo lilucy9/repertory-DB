@@ -126,7 +126,7 @@ GitHub Desktop：切到 `main`，点 **Fetch origin**，再点 **Pull origin**�
 ## 八、最容易踩的坑
 
 - **登录后看不到仓库**：先接受 Collaborator 邀请，再刷新页面。
-- **push 被拒绝（rejected）**：先 `git pull` 合并最新 `main`，再 push。
+- **push 被拒绝（rejected）**：先把最新 `main` 合并到当前分支，再 push。命令行做法是：`git switch main` → `git pull` → `git switch b-ui` → `git merge main` → `git push`。
 - **合并冲突**：不要随便点“覆盖”。先打开冲突文件，确认保留哪部分，再提交。
 - **`.env` 没配**：程序会报数据库连接失败，先检查 MySQL 服务是否启动、`.env` 的账号密码是否填写正确。
 - **数据库重复初始化**：`schema.sql` 使用 `IF NOT EXISTS`，`seed.sql` 使用 `INSERT IGNORE`，重复执行不会覆盖已有数据；要彻底重来，先备份或手动删除 `inventory_db` 再执行。
