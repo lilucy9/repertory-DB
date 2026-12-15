@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 本地数据库配置（只提交 .env.example）
+.env
+.env.*
+!.env.example
+
+# IDE / 系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 本地临时文件
+*.log
+*.sqlite3
+*.db
+~$*.docx
+~$*
